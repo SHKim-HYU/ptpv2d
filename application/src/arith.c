@@ -58,6 +58,7 @@
  * either version 2 of the License, or (at your option) any later version.
  */ 
 #include "ptpd.h"
+#include <limits.h>
 
 #define NSEC 1000000000
 
