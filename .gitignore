@@ -1,0 +1,19 @@
+# Build artifacts
+*.o
+*.obj
+application/src/ptpv2d
+application/Debug/
+application/extras/bin/
+
+# Editor / backup
+*~
+*.swp
+
+# Windows VS
+*.ncb
+*.suo
+*.vcproj.*.user
+
+# SVN (legacy)
+.svn/
+*.svn-base
