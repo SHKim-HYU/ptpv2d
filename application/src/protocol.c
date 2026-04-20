@@ -3459,21 +3459,40 @@ void issueFollowup(TimeInternal *time,    // Transmit Time from last sent Sync m
   }
 }
 
-/** 
- * Function to build, pack and send PTP version 1 or version 2 
- * Delay request message 
+/**
+ * Function to build, pack and send PTP version 1 or version 2
+ * Delay request message.
+ *
+ * DISABLED for passive-only slave operation.
+ *
+ * When sharing an L2 domain with another PTP slave (e.g. KRC4 R2 on the
+ * RoboTeam KSB chain), transmitting Delay_Req causes the neighbor slave
+ * to lose tight synchronization with its grandmaster. The exact
+ * mechanism involves the neighbor's internal switching fabric and PTP
+ * engine processing our Delay_Req packets, introducing microsecond
+ * jitter into its Sync-receive timestamps. Sending unicast to the
+ * master does not help - the packet still traverses the neighbor.
+ *
+ * Consequence: one-way delay cannot be measured, so absolute offset has
+ * a constant network-path bias. Frequency (drift) correction is still
+ * fully effective, which is usually all a Linux slave needs.
  */
-void issueDelayReq(RunTimeOpts *rtOpts, 
+void issueDelayReq(RunTimeOpts *rtOpts,
                    PtpClock    *ptpClock
                   )
 {
+  DBGV("issueDelayReq: DISABLED (passive-only slave)\n");
+  return;
+
+  /* --- unreachable original body kept for reference --- */
+#if 0
   TimeInternal         internalTime;
   TimeRepresentation   originTimestamp;
   V2TimeRepresentation v2OriginTimestamp;
   int                  ret;
   UInteger16           length;
   Boolean              pdelay;
-  
+
   ptpClock->sentDelayReq              = TRUE;
   ptpClock->receivedPDelayResp        = FALSE;
 #ifdef CONFIG_MPC831X
@@ -3559,13 +3578,14 @@ void issueDelayReq(RunTimeOpts *rtOpts,
   {
     DBGV("issueDelayReq: sent delay request message\n");
   }
+#endif  /* end of #if 0 disabling original issueDelayReq body */
 }
 
-/** 
- * Function to build, pack and send PTP version 1 or version 2 
- * Delay Response message 
+/**
+ * Function to build, pack and send PTP version 1 or version 2
+ * Delay Response message
  */
-void issueDelayResp(TimeInternal *time, 
+void issueDelayResp(TimeInternal *time,
                     MsgHeader    *header,
                     V2MsgHeader  *v2_header,
                     RunTimeOpts  *rtOpts,
