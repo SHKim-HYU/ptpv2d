@@ -99,6 +99,7 @@ void handleFollowUp(MsgHeader*,
                     V2MsgHeader*,
                     Octet*,
                     ssize_t,
+                    TimeInternal*,
                     Boolean,
                     RunTimeOpts*,
                     PtpClock*
@@ -118,6 +119,7 @@ void handleDelayResp(MsgHeader*,
                      V2MsgHeader*,
                      Octet*,
                      ssize_t,
+                     TimeInternal*,
                      Boolean,
                      RunTimeOpts*,
                      PtpClock*
@@ -163,6 +165,7 @@ void handlePDelayResp(V2MsgHeader  *v2_header,
 void handlePDelayRespFollowUp(V2MsgHeader  *v2_header,
                               Octet        *msgIbuf,
                               ssize_t       length,
+                              TimeInternal *time,
                               Boolean       isFromSelf,
                               RunTimeOpts  *rtOpts,
                               PtpClock     *ptpClock
@@ -1395,12 +1398,13 @@ TimeInternal debug_delta_time = {0,0};
     DBGV("handle: FOLLOWUP_MESSAGE, length: %d\n",
          length
         );
-    handleFollowUp(&ptpClock->msgTmpHeader, 
-                   &ptpClock->v2MsgTmpHeader, 
-                    ptpClock->msgIbuf, 
-                    length, 
+    handleFollowUp(&ptpClock->msgTmpHeader,
+                   &ptpClock->v2MsgTmpHeader,
+                    ptpClock->msgIbuf,
+                    length,
+                   &time,
                     isFromSelf,
-                    rtOpts, 
+                    rtOpts,
                     ptpClock
                    );
     break;
@@ -1436,6 +1440,7 @@ TimeInternal debug_delta_time = {0,0};
                     &ptpClock->v2MsgTmpHeader,
                     ptpClock->msgIbuf,
                     length,
+                   &time,
                     isFromSelf,
                     rtOpts,
                     ptpClock
@@ -1512,6 +1517,7 @@ TimeInternal debug_delta_time = {0,0};
     handlePDelayRespFollowUp(&ptpClock->v2MsgTmpHeader,
                               ptpClock->msgIbuf,
                               length,
+                             &time,
                               isFromSelf,
                               rtOpts,
                               ptpClock
